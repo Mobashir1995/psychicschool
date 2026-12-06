@@ -151,3 +151,17 @@ function psychicschool_add_brand_to_schema( $markup, $product ) {
 	return $markup;
 }
 add_filter( 'woocommerce_structured_data_product', 'psychicschool_add_brand_to_schema', 10, 2 );
+
+/**
+ * Filter WooCommerce Memberships discount badge text to "Student Discount!".
+ *
+ * Ensures that anywhere the membership discount badge is rendered (standard or variation),
+ * or translated via gettext, "Member discount!" is displayed as "Student Discount!".
+ */
+add_filter( 'wc_memberships_member_discount_badge', function( $badge ) {
+	return str_ireplace( 'Member discount!', 'Student Discount!', $badge );
+}, 20, 1 );
+
+add_filter( 'wc_memberships_variation_member_discount_badge', function( $badge ) {
+	return str_ireplace( 'Member discount!', 'Student Discount!', $badge );
+}, 20, 1 );

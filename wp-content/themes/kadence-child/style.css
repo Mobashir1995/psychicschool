@@ -1691,3 +1691,19 @@ div#mobile-drawer {
 .wfacp_form_cart table.shop_table tr:not(:last-child) td .wfacp-pro-count {
   color: #fff;
 }
+
+/*
+ * If-So prints ajax placeholders from wp_head. They are invalid in <head>, so the
+ * browser moves them to the start of <body>, above #wrapper. An empty inline-block
+ * still generates a line box. Kadence records that offset once: the sticky header
+ * then sits that many pixels down (the gap) and only locks after you scroll past it
+ * (the lag). Hide hoisted/empty placeholders only. In-content triggers that already
+ * have default content, and the CSS loaders, stay visible until ajax replaces them.
+ * Modal source nodes are copied into an overlay; they are hidden by the plugin too.
+ */
+body > ifsotrigger,
+body > ifsomodalcontent,
+ifsotrigger:empty:not(.lds-dual-ring):not(.ifso-logo-loader),
+ifsomodalcontent {
+  display: none !important;
+}

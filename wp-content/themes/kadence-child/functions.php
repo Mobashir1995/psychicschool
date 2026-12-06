@@ -130,6 +130,16 @@ function kadence_child_archive_container_classes( $classes ) {
 }
 add_filter( 'kadence_archive_container_classes', 'kadence_child_archive_container_classes', 20 );
 
+/**
+ * Critical sticky-header offset fix. Must be in <head> before If-So prints
+ * placeholders there. A deferred/combined stylesheet can arrive after Kadence
+ * has already measured the line box those placeholders create above #wrapper.
+ */
+function kadence_child_sticky_header_offset_css() {
+	echo "<style id=\"ps-sticky-header-offset\">body>ifsotrigger,body>ifsomodalcontent,ifsotrigger:empty:not(.lds-dual-ring):not(.ifso-logo-loader),ifsomodalcontent{display:none!important}</style>\n";
+}
+add_action( 'wp_head', 'kadence_child_sticky_header_offset_css', 0 );
+
 add_filter('script_loader_tag', function($tag, $handle) {
     if ('kadence-countup' === $handle) {
         return str_replace(' src', ' defer src', $tag);
