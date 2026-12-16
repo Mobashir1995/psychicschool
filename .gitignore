@@ -82,6 +82,8 @@ github-actions-*
 !/wp-content/themes/kadence-child/
 
 # mu-plugins
+!/wp-content/mu-plugins/
+/wp-content/mu-plugins/*
 !/wp-content/mu-plugins/aaa-psychicschool-tests.php
 !/wp-content/mu-plugins/disable-depreacated.php
 !/wp-content/mu-plugins/fix-kadence-vc-conflict.php
