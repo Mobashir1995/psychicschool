@@ -1,6 +1,7 @@
 <?php
 $affiliate_id          = affwp_get_affiliate_id();
-$frontend              = affiliatewp_direct_link_tracking()->frontend;
+// AffiliateWP 3.0 absorbs the Direct Link Tracking addon: use the addon if it is still active, otherwise core's module.
+$frontend              = function_exists( 'affiliatewp_direct_link_tracking' ) ? affiliatewp_direct_link_tracking()->frontend : affwp_direct_links()->frontend;
 $direct_link_count     = affwp_dlt_count_direct_links( array( 'affiliate_id' => $affiliate_id ) );
 $direct_links          = affwp_dlt_get_direct_links( array( 'affiliate_id' => $affiliate_id ) );
 $rejected_direct_links = affwp_dlt_get_direct_links( array( 'affiliate_id' => $affiliate_id, 'status' => 'rejected' ) );
@@ -103,7 +104,8 @@ echo do_shortcode( "[insert page='direct-links-header' display='content']" );
 		<?php echo $frontend->to_clone(); ?>
 
 		<p><a href="#" class="affwp-dlt-add-url" style="display: none;"><?php _e( 'Add new domain', 'affiliatewp-direct-link-tracking' ); ?></a></p>
-
+		<?php // The addon verifies 'affwp_direct_links_nonce'; AffiliateWP 3.0 core verifies 'affwp_update_direct_links'.
+		wp_nonce_field( function_exists( 'affiliatewp_direct_link_tracking' ) ? 'affwp_direct_links_nonce' : 'affwp_update_direct_links', 'affwp_direct_links_nonce' ); ?>
 		<input type="hidden" name="affwp_action" value="update_direct_links" />
 		<input type="hidden" name="affiliate_id" value="<?php echo absint( $affiliate_id ); ?>" />
 		<input type="submit" class="button" value="<?php esc_attr_e( 'Save Direct Links', 'affiliatewp-direct-link-tracking' ); ?>" />
